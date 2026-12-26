@@ -1,13 +1,7 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: only light;
   --bg: #f3f6fa; --ink: #131a2b; --soft: #535d73; --line: #c3ccda;
   --busy: #2b4bd6; --back: #0a8068; --near: #2b4bd6; --mid: #8a3fb5; --far: #cf2f3f; --panel: #ffffff;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #10151f; --ink: #e8edf6; --soft: #a0abc0; --line: #364156;
-    --busy: #8ba2ff; --back: #4fc9ab; --near: #7f9bff; --mid: #c98af0; --far: #ff7b82; --panel: #18202e;
-  }
 }
 * { box-sizing: border-box; }
 body {

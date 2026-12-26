@@ -190,7 +190,6 @@
     calm ? finish() : go(true);
   };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; last = performance.now(); wake(); }).observe(document.querySelector(".live"));
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { colours(); draw(); });
   let width = innerWidth;
   addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; size(); draw(); } });
 
