@@ -1,0 +1,59 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f3f6fa; --ink: #131a2b; --soft: #535d73; --line: #c3ccda;
+  --busy: #2b4bd6; --thin: #c2410c; --back: #0a8068; --panel: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10151f; --ink: #e8edf6; --soft: #a0abc0; --line: #364156;
+    --busy: #8ba2ff; --thin: #ff9a62; --back: #4fc9ab; --panel: #18202e;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; max-width: 1180px; padding: 0 clamp(18px, 4vw, 48px);
+  background: var(--bg); color: var(--ink);
+  font: 400 17px/1.6 Archivo, "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, h3, p, figure, pre { margin: 0; }
+a { color: inherit; text-decoration-color: var(--busy); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:hover { color: var(--busy); }
+:focus-visible { outline: 3px solid var(--busy); outline-offset: 3px; }
+
+.top { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; align-items: end; padding: 56px 0 28px; }
+h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); line-height: .98; font-weight: 650; font-stretch: 125%; letter-spacing: -.025em; }
+.intro { max-width: 54ch; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 10px; }
+
+.live { padding-bottom: 72px; }
+canvas { display: block; width: 100%; }
+#net { height: 470px; cursor: pointer; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 1rem; }
+button, select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--soft); border-radius: 6px; min-height: 44px; padding: 0 16px; cursor: pointer; }
+button:hover, select:hover { border-color: var(--busy); color: var(--busy); }
+#pause { min-width: 92px; }
+.explain { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; margin-top: 32px; align-items: start; }
+.explain p { margin-top: 8px; max-width: 54ch; }
+#chart { height: 170px; }
+figcaption { font-size: .9rem; color: var(--soft); margin-top: 6px; }
+.k { display: inline-block; width: 18px; height: 3px; margin: 0 7px 4px 0; background: var(--busy); }
+.k.eq { background: var(--ink); height: 2px; margin-left: 16px; }
+
+h2 { font-size: 1.45rem; line-height: 1.25; font-weight: 650; font-stretch: 112%; letter-spacing: -.01em; }
+h3 { font-size: 1.2rem; line-height: 1.35; font-weight: 600; }
+.row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px 48px; padding: 44px 0; border-top: 1px solid var(--line); }
+.row p { max-width: 66ch; margin-top: 10px; }
+.stack { display: grid; gap: 34px; }
+.stack p { margin-top: 6px; }
+.note { color: var(--soft); font-size: .95rem; }
+#strip { margin-top: 24px; overflow: hidden; color: var(--back); font: 700 clamp(5.4px, 1.25vw, 12px)/1.15 Consolas, Menlo, "DejaVu Sans Mono", monospace; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--soft); font-size: .95rem; }
+
+@media (max-width: 760px) {
+  .top, .explain, .row { grid-template-columns: minmax(0, 1fr); }
+  .top { padding-top: 36px; }
+  #net { height: 600px; }
+  .live { padding-bottom: 48px; }
+  #strip { font-size: min(1.75vw, 12px); }
+}
