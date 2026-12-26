@@ -1,12 +1,12 @@
 :root {
   color-scheme: light dark;
   --bg: #f3f6fa; --ink: #131a2b; --soft: #535d73; --line: #c3ccda;
-  --busy: #2b4bd6; --thin: #c2410c; --back: #0a8068; --panel: #ffffff;
+  --busy: #2b4bd6; --back: #0a8068; --near: #2b4bd6; --mid: #8a3fb5; --far: #cf2f3f; --panel: #ffffff;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #10151f; --ink: #e8edf6; --soft: #a0abc0; --line: #364156;
-    --busy: #8ba2ff; --thin: #ff9a62; --back: #4fc9ab; --panel: #18202e;
+    --busy: #8ba2ff; --back: #4fc9ab; --near: #7f9bff; --mid: #c98af0; --far: #ff7b82; --panel: #18202e;
   }
 }
 * { box-sizing: border-box; }
@@ -27,17 +27,32 @@ h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); line-height: .98; font-weight: 650; 
 
 .live { padding-bottom: 72px; }
 canvas { display: block; width: 100%; }
-#net { height: 470px; cursor: pointer; }
+#sky { height: 460px; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 1rem; }
-button, select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--soft); border-radius: 6px; min-height: 44px; padding: 0 16px; cursor: pointer; }
-button:hover, select:hover { border-color: var(--busy); color: var(--busy); }
+button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--soft); border-radius: 6px; min-height: 44px; padding: 0 16px; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button:not(:disabled):hover { border-color: var(--busy); color: var(--busy); }
 #pause { min-width: 92px; }
 .explain { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; margin-top: 32px; align-items: start; }
 .explain p { margin-top: 8px; max-width: 54ch; }
-#chart { height: 170px; }
+#plane { height: 340px; }
+.lead { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 48px; align-items: end; margin: 28px 0 18px; }
+.lead h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.12; text-wrap: balance; }
+.lead p { max-width: 54ch; }
+.status { color: var(--soft); font-variant-numeric: tabular-nums; }
+.readout { display: grid; gap: 14px; margin: 0; }
+.readout div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.readout dd { margin: 0; font-size: 1.45rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.readout small { font-size: .95rem; font-weight: 400; color: var(--soft); }
+.assume { margin-top: 26px; }
+.assume output { font-weight: 600; font-variant-numeric: tabular-nums; }
+input[type=range] { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--busy); cursor: pointer; }
+.scroll { overflow-x: auto; margin-top: 18px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 10px 20px 10px 0; border-bottom: 1px solid var(--line); white-space: nowrap; font-weight: 400; }
+thead th { color: var(--soft); font-size: .95rem; }
+tbody th { font-weight: 600; }
 figcaption { font-size: .9rem; color: var(--soft); margin-top: 6px; }
-.k { display: inline-block; width: 18px; height: 3px; margin: 0 7px 4px 0; background: var(--busy); }
-.k.eq { background: var(--ink); height: 2px; margin-left: 16px; }
 
 h2 { font-size: 1.45rem; line-height: 1.25; font-weight: 650; font-stretch: 112%; letter-spacing: -.01em; }
 h3 { font-size: 1.2rem; line-height: 1.35; font-weight: 600; }
@@ -51,9 +66,10 @@ h3 { font-size: 1.2rem; line-height: 1.35; font-weight: 600; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--soft); font-size: .95rem; }
 
 @media (max-width: 760px) {
-  .top, .explain, .row { grid-template-columns: minmax(0, 1fr); }
+  .top, .lead, .explain, .row { grid-template-columns: minmax(0, 1fr); }
   .top { padding-top: 36px; }
-  #net { height: 600px; }
+  #sky { height: 380px; }
+  #plane { height: 290px; }
   .live { padding-bottom: 48px; }
   #strip { font-size: min(1.75vw, 12px); }
 }
